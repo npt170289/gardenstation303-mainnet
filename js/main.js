@@ -9523,6 +9523,72 @@ function tp() {
           );
         });
     };
+  // Micro-icons (Micro-Icon Design System): SVG nho, stroke 2, dong bo, dung ngu nghia.
+  // Chi them icon trang tri, khong doi layout / logic / noi dung.
+  var __ic = (a, b, c) =>
+    R("svg", {
+      width: b,
+      height: b,
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: c || "currentColor",
+      strokeWidth: 2,
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      style: { flexShrink: 0, verticalAlign: "-2px" },
+      "aria-hidden": "true",
+      children: a,
+    });
+  var __icPin = (b, c) =>
+    __ic(
+      [
+        R("path", { d: "M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" }),
+        R("circle", { cx: 12, cy: 10, r: 3 }),
+      ],
+      b,
+      c,
+    );
+  var __icPhone = (b, c) =>
+    __ic(
+      [
+        R("path", {
+          d: "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z",
+        }),
+      ],
+      b,
+      c,
+    );
+  var __icClock = (b, c) =>
+    __ic(
+      [
+        R("circle", { cx: 12, cy: 12, r: 10 }),
+        R("path", { d: "M12 6v6l4 2" }),
+      ],
+      b,
+      c,
+    );
+  var __icCal = (b, c) =>
+    __ic(
+      [
+        R("rect", { x: 3, y: 4, width: 18, height: 18, rx: 2, ry: 2 }),
+        R("path", { d: "M16 2v4" }),
+        R("path", { d: "M8 2v4" }),
+        R("path", { d: "M3 10h18" }),
+      ],
+      b,
+      c,
+    );
+  var __icCam = (b, c) =>
+    __ic(
+      [
+        R("path", {
+          d: "M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z",
+        }),
+        R("circle", { cx: 12, cy: 13, r: 3 }),
+      ],
+      b,
+      c,
+    );
   return s("div", {
     style: {
       paddingTop: "var(--safe-area-inset-top)",
@@ -9546,8 +9612,9 @@ function tp() {
                   children: "GARDEN STATION 303",
                 }),
                 R("span", {
-                  className: "text-[#9ca3af] text-[0.7rem] mt-[2px]",
-                  children: "303 Phạm Văn Đồng • Gò Vấp",
+                  className:
+                    "text-[#9ca3af] text-[0.7rem] mt-[2px] flex items-center gap-1",
+                  children: [__icPin(13), "303 Phạm Văn Đồng • Gò Vấp"],
                 }),
               ],
             }),
@@ -9558,6 +9625,7 @@ function tp() {
                   className:
                     "hidden sm:flex items-center gap-2 text-[0.8rem] text-white",
                   children: [
+                    __icClock(13),
                     R("span", {
                       className:
                         "w-2 h-2 rounded-full bg-[#22c55e] inline-block animate-pulse",
@@ -9567,8 +9635,8 @@ function tp() {
                 }),
                 R("div", {
                   className:
-                    "bg-white text-black font-bold rounded-full px-4 py-2 text-[0.85rem] tracking-wide",
-                  children: "Mr Thành 0971363121",
+                    "bg-white text-black font-bold rounded-full px-4 py-2 text-[0.85rem] tracking-wide flex items-center gap-2",
+                  children: [__icPhone(14), "Mr Thành 0971363121"],
                 }),
               ],
             }),
@@ -9684,8 +9752,9 @@ function tp() {
         className: "max-w-[1280px] mx-auto p-4",
         children: [
           R("h2", {
-            className: "text-[#d4af37] text-[1.15rem] font-bold tracking-wide",
-            children: "GARDEN STATION 303 • GALLERY",
+            className:
+              "text-[#d4af37] text-[1.15rem] font-bold tracking-wide flex items-center gap-2",
+            children: [__icCam(18, "#d4af37"), "GARDEN STATION 303 • GALLERY"],
           }),
           R("div", {
             className:
@@ -9876,17 +9945,21 @@ function tp() {
             "bg-[#0f172a] border border-white/[0.08] rounded-[16px] p-4 garden-banner-border",
           children: [
             R("h3", {
-              className: "text-[1rem] font-bold",
+              className: "text-[1rem] font-bold flex items-center gap-2",
               style: {
                 background: "linear-gradient(90deg,#d4af37,#22c55e)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
               },
-              children: "ĐẶT BÀN VIP - Tặng 200 Pi",
+              children: [__icCal(18, "#d4af37"), "ĐẶT BÀN VIP - Tặng 200 Pi"],
             }),
             R("p", {
-              className: "mt-1 text-[0.85rem] text-[#d4af37] font-semibold",
-              children: "Hotline đặt bàn: Mr Thành 0971363121",
+              className:
+                "mt-1 text-[0.85rem] text-[#d4af37] font-semibold flex items-center gap-2",
+              children: [
+                __icPhone(14),
+                "Hotline đặt bàn: Mr Thành 0971363121",
+              ],
             }),
             R("form", {
               onSubmit: bkSubmit,
@@ -10024,12 +10097,15 @@ function tp() {
           children: [
             R("span", {
               className: "text-white font-bold",
-              children: "Mr Thành 0971363121",
+              children: [__icPhone(12), " Mr Thành 0971363121"],
             }),
             " • ",
             R("span", {
               className: "text-white",
-              children: "303 Phạm Văn Đồng, P. Hạnh Thông, Gò Vấp",
+              children: [
+                __icPin(12),
+                " 303 Phạm Văn Đồng, P. Hạnh Thông, Gò Vấp",
+              ],
             }),
             " • ",
             R("a", {
